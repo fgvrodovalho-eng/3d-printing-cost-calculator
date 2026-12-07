@@ -1,21 +1,21 @@
-# Quanto custa imprimir uma peça?
+# 3D Printing Cost Calculator
 
-Ferramenta de linha de comando para estimar o custo de uma impressão 3D a partir da massa e do tempo previstos no fatiador. Requer Python 3.8+ e usa apenas a biblioteca padrão.
-
-## Exemplo de orçamento
-
-Uma peça usa 50 g de filamento a R$ 80/kg e leva 2 h em uma impressora com potência média de 100 W. Neste cenário fictício, a energia custa R$ 1/kWh e a embalagem custa R$ 0,80.
+Estimate the price of a single print from slicer mass, print time and shop costs. The interactive Python app includes waste, energy, machine time and packaging or labor.
 
 ```sh
-python estimar.py --gramas 50 --preco-kg 80 --horas 2 --watts 100 --tarifa 1 --extras 0,80 --markup 100
+python -m pip install -r requirements.txt
+streamlit run app.py
 ```
 
-| Componente | Resultado |
+| Default example | BRL |
 | --- | ---: |
-| Filamento | R$ 4,00 |
-| Energia | R$ 0,20 |
-| Extras | R$ 0,80 |
-| Custo total | R$ 5,00 |
-| Preço com acréscimo de 100% | R$ 10,00 |
+| 50 g plus 10% waste at R$80/kg | 4.40 |
+| 2 h at 100 W and R$1/kWh | 0.20 |
+| 2 machine hours at R$1/h | 2.00 |
+| Extras | 0.80 |
+| Total | 7.40 |
+| Price for 25% gross margin | 9.87 |
 
-O cálculo usa a potência média durante a impressão. Inclua suportes e purga na massa total. O argumento opcional `--extras` permite somar embalagem, acabamento, mão de obra ou depreciação por peça. O markup é aplicado sobre o custo total. Use `python estimar.py --help` para consultar os parâmetros.
+Price = cost / (1 − margin). Enter **additional** waste only if it is absent from the slicer mass. Enter machine depreciation or maintenance in the hourly rate and electricity separately.
+
+The original Portuguese CLI is also available: `python estimar.py --help`. It applies a markup to cost. The web app expresses gross margin as a percentage of the selling price.
